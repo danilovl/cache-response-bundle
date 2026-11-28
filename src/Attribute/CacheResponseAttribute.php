@@ -141,7 +141,8 @@ readonly class CacheResponseAttribute
 
     public static function getCacheKeyWithPrefix(string $cacheKey): string
     {
-        if (self::isCacheKeyContainsPrefix($cacheKey)) {
+        $isCacheKeyContainsPrefix = self::isCacheKeyContainsPrefix($cacheKey);
+        if ($isCacheKeyContainsPrefix) {
             return $cacheKey;
         }
 

@@ -80,7 +80,8 @@ class KernelResponseListener implements EventSubscriberInterface
     ): void {
         $request = $event->getRequest();
         $response = $event->getResponse();
-        if (!$this->isCacheable($request, $response)) {
+        $isCacheable = $this->isCacheable($request, $response);
+        if (!$isCacheable) {
             return;
         }
 

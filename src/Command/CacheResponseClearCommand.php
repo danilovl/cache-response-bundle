@@ -78,7 +78,8 @@ class CacheResponseClearCommand extends Command
 
             if ($deleteCacheKey) {
                 $deleteCacheKey = CacheResponseAttribute::getCacheKeyWithPrefix($deleteCacheKey);
-                if (!$this->cacheService->isCacheKeyExistInCache($deleteCacheKey)) {
+                $isCacheKeyExistInCache = $this->cacheService->isCacheKeyExistInCache($deleteCacheKey);
+                if (!$isCacheKeyExistInCache) {
                     $this->io->warning('Cache key not found or actually cache for this key is already empty.');
 
                     return Command::FAILURE;

@@ -60,7 +60,7 @@ class CacheResponseAttributeTest extends TestCase
         $cacheResponseAttribute->getCacheKeyNotNull();
     }
 
-    public function testGetCacheKeyForRequestEmptyRouteException(): void
+    public function testCacheKeyEmptyRouteThrows(): void
     {
         $cacheKey = 'test.key';
         $cacheResponseAttribute = new CacheResponseAttribute($cacheKey, useRoute: true);
@@ -74,7 +74,7 @@ class CacheResponseAttributeTest extends TestCase
         $cacheResponseAttribute->getCacheKeyForRequest($request);
     }
 
-    public function testGetCacheKeyForRequestWithWithoutRouteException(): void
+    public function testCacheKeyWithoutRouteThrows(): void
     {
         $cacheKey = 'test.key';
         $cacheResponseAttribute = new CacheResponseAttribute($cacheKey, useRoute: true);
@@ -85,7 +85,7 @@ class CacheResponseAttributeTest extends TestCase
         $cacheResponseAttribute->getCacheKeyForRequest(new Request);
     }
 
-    public function testGetCacheKeyForRequestWithEmptyEnvException(): void
+    public function testCacheKeyEmptyEnvThrows(): void
     {
         $cacheKey = 'test.key';
         $cacheResponseAttribute = new CacheResponseAttribute($cacheKey, useEnv: true);
@@ -99,7 +99,7 @@ class CacheResponseAttributeTest extends TestCase
         $cacheResponseAttribute->getCacheKeyForRequest($request);
     }
 
-    public function testGetCacheKeyForRequestWithoutEnvException(): void
+    public function testCacheKeyWithoutEnvThrows(): void
     {
         $cacheKey = 'test.key';
         $cacheResponseAttribute = new CacheResponseAttribute($cacheKey, useEnv: true);
@@ -209,7 +209,7 @@ class CacheResponseAttributeTest extends TestCase
         );
     }
 
-    public function testGetCacheKeyForRequestWithRouteNoParams(): void
+    public function testCacheKeyRouteWithoutParams(): void
     {
         $cacheKey = 'test.key';
         $cacheResponseAttribute = new CacheResponseAttribute($cacheKey, useRoute: true);
@@ -321,11 +321,12 @@ class CacheResponseAttributeTest extends TestCase
     public function testCreateWithInvalidCacheAdapter(): void
     {
         $this->expectException(CacheResponseInvalidArgumentException::class);
-        $this->expectExceptionMessage(sprintf(
+        $message = sprintf(
             'The cache adapter "%s" must implement "%s".',
             TestInvalidCacheAdapter::class,
             CacheItemPoolInterface::class
-        ));
+        );
+        $this->expectExceptionMessage($message);
 
         new CacheResponseAttribute(key: 'test', cacheAdapter: TestInvalidCacheAdapter::class);
     }
