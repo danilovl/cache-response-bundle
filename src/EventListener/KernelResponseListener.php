@@ -104,6 +104,7 @@ class KernelResponseListener implements EventSubscriberInterface
         }
 
         $cashItemPool = $this->cacheItemPool;
+
         if ($cacheResponseAttribute->cacheAdapter !== null) {
             /** @var CacheItemPoolInterface $cashItemPool */
             $cashItemPool = $this->container->get($cacheResponseAttribute->cacheAdapter);

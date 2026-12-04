@@ -43,6 +43,7 @@ class KernelControllerListenerTest extends TestCase
 
         $cacheItemPool = new ArrayAdapter;
         $cacheKey = $method;
+
         if ($method === 'cacheKeyFactory') {
             $cacheKey = $testCacheKeyFactory->getCacheKey();
         }
@@ -82,6 +83,7 @@ class KernelControllerListenerTest extends TestCase
 
         $cacheItemPool = new ArrayAdapter;
         $cacheKey = $method;
+
         if ($method === 'cacheKeyFactory') {
             $cacheKey = $testCacheKeyFactory->getCacheKey();
         }

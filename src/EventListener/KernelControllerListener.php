@@ -38,6 +38,7 @@ class KernelControllerListener implements EventSubscriberInterface
         }
 
         [$controller, $method] = $controllers;
+
         if (!is_object($controller)) {
             return;
         }
@@ -96,6 +97,7 @@ class KernelControllerListener implements EventSubscriberInterface
         }
 
         $cashItemPool = $this->cacheItemPool;
+
         if ($cacheResponseAttribute->cacheAdapter !== null) {
             /** @var CacheItemPoolInterface $cashItemPool */
             $cashItemPool = $this->container->get($cacheResponseAttribute->cacheAdapter);

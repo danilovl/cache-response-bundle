@@ -44,8 +44,10 @@ class CacheResponseAttributeTest extends TestCase
         $cacheKey = 'test.key';
         $cacheResponseAttribute = new CacheResponseAttribute($cacheKey);
 
+        $expectedCacheKey = CacheResponseAttribute::CACHE_KEY_PREFIX . CacheResponseAttribute::hash($cacheKey);
+
         $this->assertEquals(
-            CacheResponseAttribute::CACHE_KEY_PREFIX . CacheResponseAttribute::hash($cacheKey),
+            $expectedCacheKey,
             $cacheResponseAttribute->getCacheKeyNotNull()
         );
     }
@@ -115,8 +117,10 @@ class CacheResponseAttributeTest extends TestCase
         $cacheKey = 'test.key';
         $cacheResponseAttribute = new CacheResponseAttribute($cacheKey);
 
+        $expectedCacheKey = CacheResponseAttribute::CACHE_KEY_PREFIX . CacheResponseAttribute::hash($cacheKey);
+
         $this->assertEquals(
-            CacheResponseAttribute::CACHE_KEY_PREFIX . CacheResponseAttribute::hash($cacheKey),
+            $expectedCacheKey,
             $cacheResponseAttribute->getCacheKeyForRequest(new Request)
         );
     }
@@ -125,15 +129,19 @@ class CacheResponseAttributeTest extends TestCase
     {
         $cacheKey = '8414b2ff0a6fafcddc0f42d6d5a5b908d34925c3';
 
+        $expectedCacheKey = CacheResponseAttribute::CACHE_KEY_PREFIX . $cacheKey;
+
         $this->assertEquals(
-            CacheResponseAttribute::CACHE_KEY_PREFIX . $cacheKey,
+            $expectedCacheKey,
             CacheResponseAttribute::getCacheKeyWithPrefix($cacheKey)
         );
     }
 
     public function testIsCacheKeyContainsPrefixSucceed(): void
     {
-        $this->assertTrue(CacheResponseAttribute::isCacheKeyContainsPrefix(CacheResponseAttribute::CACHE_KEY_PREFIX . 'test.key'));
+        $cacheKey = CacheResponseAttribute::CACHE_KEY_PREFIX . 'test.key';
+
+        $this->assertTrue(CacheResponseAttribute::isCacheKeyContainsPrefix($cacheKey));
     }
 
     public function testIsCacheKeyContainsPrefixFailed(): void

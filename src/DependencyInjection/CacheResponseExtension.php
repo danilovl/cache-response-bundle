@@ -17,7 +17,8 @@ class CacheResponseExtension extends Extension
 
     public function load(array $configs, ContainerBuilder $container): void
     {
-        $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . self::DIR_CONFIG));
+        $configDir = __DIR__ . self::DIR_CONFIG;
+        $loader = new YamlFileLoader($container, new FileLocator($configDir));
         $loader->load('services.yaml');
 
         $configuration = new Configuration;
